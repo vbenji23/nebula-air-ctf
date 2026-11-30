@@ -3,8 +3,10 @@
 Site web **volontairement vulnérable** d'une compagnie aérienne fictive qui dessert le Grand Nord.
 Dix défis, 1 400 points, des flags au format `NEBULA{...}` et un tableau de score intégré.
 
-> ⚠️ **À usage pédagogique uniquement.** Lancez-le en local (127.0.0.1) ou dans le conteneur fourni.
-> Ne l'exposez jamais sur Internet.
+### 🛫 [Jouer en ligne → vbenji23.github.io/nebula-air-ctf](https://vbenji23.github.io/nebula-air-ctf/)
+
+> ⚠️ **À usage pédagogique uniquement.** La version web est simulée dans le navigateur, sans danger.
+> La version Flask se lance en local (127.0.0.1) ou dans le conteneur fourni : ne l'exposez jamais sur Internet.
 
 ## Les défis
 
