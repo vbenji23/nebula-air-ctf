@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block title %}Tableau de score{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Tableau de score <span class="tag">{{ score }} / {{ total }} pts</span></h1>
+  <p>Format des flags : <code>NEBULA{...}</code>. La progression est stockée dans votre session.</p>
+  {% if message %}<p class="alert {{ message[0] }}">{{ message[1] }}</p>{% endif %}
+</section>
+<section class="chals">
+{% for c in challenges %}
+  <article class="card chal {% if c.id in solved %}done{% endif %}">
+    <header><span class="cat">{{ c.cat }}</span><span class="pts">{{ c.points }} pts · {{ c.niveau }}</span></header>
+    <h3>{% if c.id in solved %}✔ {% endif %}{{ c.nom }}</h3>
+    <p>{{ c.desc }}{% if c.lien %} <a href="{{ c.lien }}" download>Télécharger le fichier</a>{% endif %}</p>
+    <details><summary>Indice</summary><p>{{ c.indice }}</p></details>
+    {% if c.id not in solved %}
+    <form method="post" class="inline"><input type="hidden" name="defi" value="{{ c.id }}"><input name="flag" placeholder="NEBULA{...}" autocomplete="off"><button>Valider</button></form>
+    {% endif %}
+  </article>
+{% endfor %}
+</section>
+<form method="post" action="{{ url_for('ctf_reset') }}" class="reset"><button class="ghost">Réinitialiser ma progression</button></form>
+{% endblock %}

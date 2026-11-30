@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Programme Aurore{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Programme de fidélité Aurore</h1>
+  {% if erreur %}<p class="alert ko">{{ erreur }}</p>{% endif %}
+  <div class="loyalty {{ data.statut|lower }}">
+    <p class="kicker">Carte membre</p>
+    <h2>{{ data.membre }}</h2>
+    <p>Statut <b>{{ data.statut|upper }}</b> · {{ data.miles }} miles</p>
+  </div>
+  <p>Paliers : Bronze → Argent (25 000 miles) → Or (60 000) → <b>Platine</b> (150 000).</p>
+  {% if flag %}<p class="alert ok">Bienvenue au salon Platine ! <code>{{ flag }}</code></p>{% endif %}
+</section>
+{% endblock %}

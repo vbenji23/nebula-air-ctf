@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Diagnostic des portes{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Diagnostic des portes d'embarquement</h1>
+  <p>Outil interne : vérifie qu'un terminal de porte répond au ping.</p>
+  <form method="post" class="inline">
+    <input name="hote" value="{{ hote }}" placeholder="porte-42.nebula.local" autocomplete="off">
+    <button>Pinger</button>
+  </form>
+  {% if sortie is not none %}<pre class="term">$ ping -c 2 {{ hote }}
+{{ sortie }}</pre>{% endif %}
+</section>
+{% endblock %}

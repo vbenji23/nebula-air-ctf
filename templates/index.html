@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}Accueil{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="kicker">Vols vers le Grand Nord · depuis 2019</p>
+  <h1>Volez au-delà<br>des aurores.</h1>
+  <p class="lead">Nébula Air relie la France à l'Islande, la Norvège et au cercle polaire. Pas de surbooking, pas de surprise.*</p>
+  <p class="fine">* Sauf pour la sécurité de notre site. Dix flags vous attendent : ouvrez le <a href="{{ url_for('ctf') }}">tableau de score</a>.</p>
+</section>
+<section class="card">
+  <h2>Départs du jour</h2>
+  <table class="board">
+    <tr><th>Vol</th><th>Départ</th><th>Arrivée</th><th>Heure</th><th>Statut</th></tr>
+    {% for v in vols %}<tr><td class="mono">{{ v[0] }}</td><td>{{ v[1] }}</td><td>{{ v[2] }}</td><td class="mono">{{ v[3] }}</td><td>{{ v[4] }}</td></tr>{% endfor %}
+  </table>
+</section>
+<section class="grid3">
+  <div class="card"><h3>Compte démo</h3><p>Identifiant <code>voyageur</code><br>Mot de passe <code>bonvoyage</code></p></div>
+  <div class="card"><h3>Bagages</h3><p>Conditions et franchises dans le <a href="{{ url_for('documents') }}">centre de documents</a>.</p></div>
+  <div class="card"><h3>Programme Aurore</h3><p>Cumulez des miles et visez le statut Platine. <a href="{{ url_for('fidelite') }}">Ma carte</a></p></div>
+</section>
+{% endblock %}

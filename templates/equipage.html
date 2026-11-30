@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Espace équipage{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Espace équipage</h1>
+  <p>Accès réservé aux <b>pilotes</b>. L'authentification utilise le cookie <code>jeton_equipage</code>.</p>
+  {% if not token %}<p class="alert ko">Aucun jeton. Connectez-vous d'abord (compte démo accepté).</p>
+  {% elif not payload %}<p class="alert ko">Jeton invalide.</p>
+  {% else %}
+    <p>Jeton décodé :</p><pre>{{ payload|tojson(indent=2) }}</pre>
+    {% if flag %}<p class="alert ok">Bienvenue dans le cockpit, commandant. <code>{{ flag }}</code></p>
+    {% else %}<p class="alert ko">Rôle « {{ payload.role }} » : accès refusé.</p>{% endif %}
+  {% endif %}
+</section>
+{% endblock %}

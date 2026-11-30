@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Code promo{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Code promo</h1>
+  <p>Saisissez votre code pour une réduction sur votre prochain vol.</p>
+  <form id="promo" class="inline"><input id="code" autocomplete="off" placeholder="XXXX-XXXX"><button>Valider</button></form>
+  <p id="resultat"></p>
+</section>
+<script src="{{ url_for('static', filename='promo.js') }}"></script>
+{% endblock %}

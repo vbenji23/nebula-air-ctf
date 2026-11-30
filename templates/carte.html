@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}Carte d'embarquement{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Imprimer ma carte d'embarquement</h1>
+  <form method="post" class="inline">
+    <input name="nom" value="{{ nom or '' }}" placeholder="Nom tel qu'il figure sur le passeport" autocomplete="off">
+    <button>Générer</button>
+  </form>
+  {% if erreur %}<p class="alert ko mono">{{ erreur }}</p>{% endif %}
+</section>
+{% if rendu %}
+<section class="pass">
+  <div class="pass-main"><p class="kicker">Carte d'embarquement · NB042</p>
+    <h1 class="mono small">{{ rendu }}</h1>
+    <dl><dt>Vol</dt><dd>NB042</dd><dt>Porte</dt><dd>42</dd><dt>Siège</dt><dd>23A</dd><dt>Embarquement</dt><dd>07:05</dd></dl></div>
+  <div class="pass-stub mono">NB042<br>23A</div>
+</section>
+{% endif %}
+{% endblock %}

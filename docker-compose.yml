@@ -1,0 +1,11 @@
+services:
+  nebula-air:
+    build: .
+    ports:
+      - "127.0.0.1:5000:5000"   # accessible uniquement depuis votre machine
+    read_only: true
+    tmpfs: [/tmp]
+    volumes:
+      - nebula-db:/app/db
+volumes:
+  nebula-db:

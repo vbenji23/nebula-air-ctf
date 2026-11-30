@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Documents{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Centre de documents</h1>
+  <p>Documents publics disponibles :</p>
+  <ul>{% for f in publics %}<li><a href="{{ url_for('documents', fichier=f) }}">{{ f }}</a></li>{% endfor %}</ul>
+  {% if erreur %}<p class="alert ko">{{ erreur }}</p>{% endif %}
+  {% if contenu %}<h2 class="mono">{{ fichier }}</h2><pre>{{ contenu }}</pre>{% endif %}
+</section>
+{% endblock %}

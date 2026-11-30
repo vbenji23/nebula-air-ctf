@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Mon espace{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Bonjour, {{ me.nom }}</h1>
+  <p>Rôle : <span class="tag">{{ me.role }}</span></p>
+  {% if flag %}<p class="alert ok">Console d'administration débloquée : <code>{{ flag }}</code></p>{% endif %}
+  <h2>Mes réservations</h2>
+  {% if resas %}
+  <table class="board">
+    <tr><th>N°</th><th>Vol</th><th>Trajet</th><th>Date</th><th></th></tr>
+    {% for r in resas %}<tr><td class="mono">{{ r.id }}</td><td class="mono">{{ r.vol }}</td><td>{{ r.depart }} → {{ r.arrivee }}</td><td>{{ r.date }}</td><td><a href="{{ url_for('reservation', rid=r.id) }}">Voir</a></td></tr>{% endfor %}
+  </table>
+  {% else %}<p>Aucune réservation.</p>{% endif %}
+</section>
+{% endblock %}
