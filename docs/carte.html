@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carte d'embarquement — Nébula Air</title><link rel="stylesheet" href="style.css"></head>
+<body data-page="carte" data-root="">
+<main>
+<section class="card"><h1>Imprimer ma carte d'embarquement</h1>
+  <form id="carte" class="inline"><input name="nom" placeholder="Nom tel qu'il figure sur le passeport" autocomplete="off"><button>Générer</button></form>
+  <p class="alert ko mono" id="erreur" hidden></p></section>
+<section class="pass" id="pass" hidden><div class="pass-main"><p class="kicker">Carte d'embarquement · NB042</p>
+  <h1 class="mono small" id="rendu"></h1>
+  <dl><dt>Vol</dt><dd>NB042</dd><dt>Porte</dt><dd>42</dd><dt>Siège</dt><dd>23A</dd><dt>Embarquement</dt><dd>07:05</dd></dl></div>
+  <div class="pass-stub mono">NB042<br>23A</div></section>
+</main>
+<script src="app.js"></script>
+</body></html>

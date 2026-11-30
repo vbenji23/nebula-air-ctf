@@ -23,7 +23,20 @@ Dix défis, 1 400 points, des flags au format `NEBULA{...}` et un tableau de sco
 
 Compte démo : `voyageur` / `bonvoyage`
 
-## Lancer le site
+## 🌐 Jouer en ligne (version web)
+
+**https://vbenji23.github.io/nebula-air-ctf/**
+
+Rien à installer : le « serveur » est simulé dans le navigateur (dossier `docs/`).
+L'injection SQL tourne sur une vraie base SQLite dans le navigateur (sql.js), le JWT est signé en HMAC-SHA256 avec WebCrypto,
+et la progression est enregistrée dans le `localStorage`.
+
+> Dans la version web, tout le code est côté client : un joueur déterminé peut aussi retrouver les flags
+> en faisant du reverse sur `app.js` (ils y sont obfusqués). Pour une vraie partie, utilisez la version Flask.
+
+Pour régénérer la version web après une modification : `python tools/build_pages.py && python tools/build_web.py`.
+
+## Lancer la version Flask (en local)
 
 **Avec Python**
 
@@ -62,6 +75,8 @@ Navigateur + outils de développement, Burp Suite, `curl`, CyberChef, jwt.io, `h
 ## Arborescence
 
 ```
+docs/               version web statique (GitHub Pages)
+tools/              scripts qui génèrent docs/ (pages + app.js)
 app.py              backend Flask (toutes les routes vulnérables)
 flags.py            flags (spoiler)
 templates/          pages HTML (Jinja2)

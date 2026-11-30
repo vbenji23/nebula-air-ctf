@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /ancien-intranet/
+Disallow: /interne/
+# Rappel DSI : le plan de vol confidentiel est rangé dans /interne/, à côté des documents publics.
